@@ -11,7 +11,7 @@ import {
   Webhook,
 } from 'lucide-react-native';
 import * as Clipboard from 'expo-clipboard';
-import { brand, usePalette } from '@/theme/merchant';
+import { usePalette } from '@/theme/merchant';
 import type { Factus } from './api';
 import {
   Action,
@@ -173,8 +173,8 @@ export function Setup({
       {initial ? <Header /> : <Header title="Factus Pay" back={done} disabled={busy} />}
       <Steps labels={['1. Conexión', '2. Webhook', '3. Listo']} index={step} />
       <View style={{ gap: 12 }}>
-        <View style={{ ...centered, width: 56, height: 56, borderRadius: 18, backgroundColor: brand.lime }}>
-          <Icon size={28} color={brand.forest} />
+        <View style={{ ...centered, width: 56, height: 56, borderRadius: 18, backgroundColor: c.action }}>
+          <Icon size={28} color={c.onAction} />
         </View>
         <Copy kind="title" accessibilityRole="header">
           {['Conecta Factus Pay', 'Activa los avisos de pago', 'Todo listo para cobrar'][step]}

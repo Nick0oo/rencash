@@ -20,24 +20,24 @@ function Preview({ appearance }: { appearance: Appearance }) {
       {colors.map((dark, i) => {
         const start = i * 50;
         const end = colors.length === 1 ? 100 : start + 50;
-        const ink = dark ? '#EDF5EC' : brand.forest;
-        const accent = dark ? brand.lime : brand.jade;
+        const ink = dark ? brand.cold : brand.deep;
+        const accent = dark ? brand.sky : brand.blue;
         return (
           <G key={start}>
-            <Rect x={start} width={end - start} height={66} fill={dark ? '#172824' : '#F3F6F1'} />
+            <Rect x={start} width={end - start} height={66} fill={dark ? brand.black : brand.white} />
             {!i && <>
               <Circle cx={14} cy={12} r={4} fill={accent} />
               <Rect x={22} y={10} width={22} height={4} rx={2} fill={ink} />
             </>}
             {end === 100 && <Circle cx={86} cy={12} r={3} fill={ink} opacity={0.45} />}
             <Rect x={start + (i ? 0 : 9)} y={21} width={end - start - (colors.length === 1 ? 18 : 9)}
-              height={33} rx={5} fill={dark ? '#2E5146' : brand.forest} />
-            {colors.length === 2 && <Rect x={i ? 50 : 44} y={21} width={6} height={33} fill={dark ? '#2E5146' : brand.forest} />}
+              height={33} rx={5} fill={dark ? brand.blue : brand.deep} />
+            {colors.length === 2 && <Rect x={i ? 50 : 44} y={21} width={6} height={33} fill={dark ? brand.blue : brand.deep} />}
             {[7, 12, 10, 19, 14, 23, 15, 19].map((height, j) => {
               const x = 17 + j * 8.6;
               return x >= start && x < end ? (
                 <Rect key={j} x={x} y={48 - height} width={5} height={height} rx={2}
-                  fill={brand.lime} opacity={j === 5 ? 1 : 0.6} />
+                  fill={brand.white} opacity={j === 5 ? 1 : 0.6} />
               ) : null;
             })}
             <Rect x={start + (i ? 0 : 10)} y={60} width={end - start - (colors.length === 1 ? 20 : 10)}
@@ -74,7 +74,7 @@ export function PreferencesPanel() {
               }}>
                 <View style={{
                   borderRadius: 10, overflow: 'hidden',
-                  backgroundColor: value === 'dark' ? '#172824' : value === 'light' ? '#F3F6F1' : c.subtle,
+                  backgroundColor: value === 'dark' ? brand.black : value === 'light' ? brand.white : c.subtle,
                 }}>
                   <Preview appearance={value} />
                 </View>

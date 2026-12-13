@@ -17,7 +17,7 @@ import {
   Webhook,
   type LucideIcon,
 } from 'lucide-react-native';
-import { brand, font, usePalette } from '@/theme/merchant';
+import { font, usePalette } from '@/theme/merchant';
 import {
   Copy,
   Header,
@@ -156,8 +156,8 @@ export default function Settings() {
     <Page>
       <Header back={goHome} title="Configuración" />
       <View style={row}>
-        <View style={{ ...centered, width: 46, height: 46, borderRadius: 16, backgroundColor: brand.lime }}>
-          <Store color={brand.forest} size={23} />
+        <View style={{ ...centered, width: 46, height: 46, borderRadius: 16, backgroundColor: c.action }}>
+          <Store color={c.onAction} size={23} />
         </View>
         <View style={{ flex: 1 }}>
           <Copy kind="section" accessibilityRole="header">

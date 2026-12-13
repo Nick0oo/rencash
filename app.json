@@ -15,7 +15,7 @@
       "versionCode": 3,
       "package": "com.rencash.app",
       "adaptiveIcon": {
-        "backgroundColor": "#D6FA72",
+        "backgroundColor": "#1826BC",
         "foregroundImage": "./assets/images/icon.png"
       },
       "predictiveBackGestureEnabled": true
@@ -31,12 +31,12 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/icon.png",
+          "image": "./assets/images/splash.png",
           "imageWidth": 108,
           "resizeMode": "contain",
-          "backgroundColor": "#D6FA72",
+          "backgroundColor": "#FFFFFF",
           "dark": {
-            "backgroundColor": "#D6FA72"
+            "backgroundColor": "#131314"
           }
         }
       ],

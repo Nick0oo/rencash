@@ -16,7 +16,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArrowLeft, Eye, EyeOff, Settings2, type LucideIcon } from 'lucide-react-native';
 import { router } from 'expo-router';
-import { brand, font, sizes, usePalette } from '@/theme/merchant';
+import { font, sizes, usePalette } from '@/theme/merchant';
 import { Mark } from './art';
 
 export const row: ViewStyle = { flexDirection: 'row', alignItems: 'center', gap: 12 };
@@ -122,7 +122,7 @@ export function Action({
 }: {
   children: string;
   onPress: () => void;
-  variant?: 'primary' | 'soft' | 'plain' | 'lime' | 'danger';
+  variant?: 'primary' | 'soft' | 'plain' | 'danger';
   busy?: boolean;
   disabled?: boolean;
   icon?: LucideIcon;
@@ -133,16 +133,13 @@ export function Action({
       ? c.onAction
       : variant === 'danger'
         ? c.danger
-        : variant === 'lime'
-          ? brand.forest
-          : variant === 'plain'
-            ? c.active
-            : c.ink;
+        : variant === 'plain'
+          ? c.active
+          : c.ink;
   const backgroundColor = {
     primary: c.action,
     soft: c.subtle,
     plain: 'transparent',
-    lime: brand.lime,
     danger: c.dangerBg,
   }[variant];
   return (

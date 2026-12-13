@@ -2,7 +2,7 @@ import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { House, ScanQrCode, History } from 'lucide-react-native';
-import { brand, font, usePalette } from '@/theme/merchant';
+import { font, usePalette } from '@/theme/merchant';
 import { Copy, centered, row } from './kit';
 
 const tabs = [
@@ -61,13 +61,13 @@ export function Nav({ active }: { active: (typeof tabs)[number][0] }) {
                   height: 36,
                   width: 66,
                   borderRadius: 18,
-                  backgroundColor: center ? brand.lime : selected ? c.goodBg : 'transparent',
+                  backgroundColor: center ? c.action : selected ? c.goodBg : 'transparent',
                 }}
               >
                 <Icon
                   size={center ? 25 : 22}
                   strokeWidth={selected || center ? 2.4 : 2}
-                  color={center ? brand.forest : color}
+                  color={center ? c.onAction : color}
                 />
               </View>
               <Copy kind="caption" style={{ color, fontFamily: selected ? font.heavy : font.bold }}>

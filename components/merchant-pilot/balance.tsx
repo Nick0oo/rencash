@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { ArrowUpRight, Eye, EyeOff } from 'lucide-react-native';
 import Svg, { Path } from 'react-native-svg';
-import { brand, font } from '@/theme/merchant';
+import { balanceColors, brand, font } from '@/theme/merchant';
 import { Copy, between, centered, row } from './kit';
 import { dayLabel } from './summary';
 import { money } from './money';
 import type { Summary } from './api';
 
-const mint = '#C6DFD6';
+
 export function Balance({
   summary,
   hidden,
@@ -29,7 +29,7 @@ export function Balance({
   return (
     <View
       style={{
-        backgroundColor: brand.forest,
+        backgroundColor: brand.deep,
         borderRadius: 26,
         paddingHorizontal: 20,
         paddingBottom: 19,
@@ -44,7 +44,7 @@ export function Balance({
               key={i}
               d={'M ' + (8 + i * 6) + ' -10 C 60 67, 115 ' + (17 + i * 4) + ', 164 ' + (112 - i * 7)}
               fill="none"
-              stroke={brand.lime}
+              stroke={brand.white}
               strokeOpacity={0.18}
               strokeWidth="1"
             />
@@ -52,12 +52,12 @@ export function Balance({
         </Svg>
       </View>
       <View style={between}>
-        <Copy style={{ color: mint, fontFamily: font.bold }}>Total cobrado</Copy>
+        <Copy style={{ color: balanceColors.label, fontFamily: font.bold }}>Total cobrado</Copy>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={hidden ? 'Mostrar montos' : 'Ocultar montos'}
           onPress={toggle}
-          style={{ ...centered, width: 44, height: 44, borderRadius: 22, backgroundColor: '#275348' }}
+          style={{ ...centered, width: 44, height: 44, borderRadius: 22, backgroundColor: balanceColors.overlay }}
         >
           <EyeIcon size={21} color={brand.white} />
         </Pressable>
@@ -76,17 +76,17 @@ export function Balance({
         onPress={open}
         style={{ ...row, gap: 5, minHeight: 36, alignSelf: 'flex-start' }}
       >
-        <Copy kind="caption" style={{ color: brand.lime, fontFamily: font.bold }}>
+        <Copy kind="caption" style={{ color: brand.white, fontFamily: font.bold }}>
           {paidCount === 1 ? '1 cobro pagado' : paidCount + ' cobros pagados'}
         </Copy>
-        <ArrowUpRight color={brand.lime} size={16} />
+        <ArrowUpRight color={brand.white} size={16} />
       </Pressable>
       {!hidden &&
         (days.length === 1 ? (
           <View
-            style={{ ...between, marginTop: 8, borderTopWidth: 1, borderColor: '#376054', paddingTop: 14 }}
+            style={{ ...between, marginTop: 8, borderTopWidth: 1, borderColor: balanceColors.divider, paddingTop: 14 }}
           >
-            <Copy kind="caption" style={{ color: mint }}>
+            <Copy kind="caption" style={{ color: balanceColors.label }}>
               Promedio por cobro pagado
             </Copy>
             <Copy kind="button" style={{ color: brand.white, flexShrink: 1 }}>
@@ -119,7 +119,7 @@ export function Balance({
                       style={{
                         height: 55,
                         justifyContent: 'flex-end',
-                        backgroundColor: '#224A40',
+                        backgroundColor: balanceColors.overlay,
                         width: detailed ? '54%' : '68%',
                         borderRadius: 7,
                       }}
@@ -128,13 +128,13 @@ export function Balance({
                         style={{
                           height,
                           borderRadius: 7,
-                          backgroundColor: selection === i ? brand.white : value ? brand.lime : '#72988C',
+                          backgroundColor: selection === i ? brand.white : value ? brand.highlight : balanceColors.empty,
                           opacity: current && selection !== i ? 0.55 : 1,
                         }}
                       />
                     </View>
                     {detailed && (
-                      <Copy kind="caption" style={{ color: mint, fontSize: 12 }}>
+                      <Copy kind="caption" style={{ color: balanceColors.label, fontSize: 12 }}>
                         {label.slice(0, 3)}
                       </Copy>
                     )}
@@ -144,10 +144,10 @@ export function Balance({
             </View>
             {(!detailed || current) && (
               <View style={{ ...between, marginTop: 8 }}>
-                <Copy kind="caption" style={{ color: mint }}>
+                <Copy kind="caption" style={{ color: balanceColors.label }}>
                   {dayLabel(current?.date ?? days[0].date)}
                 </Copy>
-                <Copy kind="caption" style={{ color: current ? brand.lime : mint }}>
+                <Copy kind="caption" style={{ color: current ? brand.white : balanceColors.label }}>
                   {current
                     ? money(current.amount) +
                       ' · ' +

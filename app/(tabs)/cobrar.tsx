@@ -3,7 +3,7 @@ import { Platform, Pressable, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import * as Crypto from 'expo-crypto';
 import { ArrowRight, Delete, NotebookPen, QrCode, Store } from 'lucide-react-native';
-import { brand, font, usePalette } from '@/theme/merchant';
+import { font, usePalette } from '@/theme/merchant';
 import { PILOT_MINIMUM_AMOUNT_COP as min, MAXIMUM_AMOUNT_COP as max } from '@/shared/factus-sandbox';
 import {
   Action,
@@ -254,12 +254,13 @@ export default function Checkout() {
                 paddingHorizontal: 5,
                 flex: 1,
                 maxWidth: 120,
+                opacity: pressed ? 0.72 : 1,
                 minHeight: 44,
                 borderRadius: 22,
-                backgroundColor: pressed || value === n ? brand.lime : c.subtle,
+                backgroundColor: value === n ? c.action : c.subtle,
               })}
             >
-              <Copy style={{ fontFamily: font.bold, color: value === n ? brand.forest : c.ink }}>
+              <Copy style={{ fontFamily: font.bold, color: value === n ? c.onAction : c.ink }}>
                 {money(n)}
               </Copy>
             </Pressable>
