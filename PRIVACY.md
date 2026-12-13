@@ -20,6 +20,8 @@ Cuando Ren tech administra el servidor, puede consultar desde un panel privado e
 
 La aplicación guarda la dirección del servidor y la sesión en el dispositivo. Cerrar sesión no elimina la cuenta ni los registros del servidor.
 
+El tema, el período que elegiste en Inicio y la opción para ocultar montos se guardan en el dispositivo o navegador. Estas preferencias persisten al cerrar sesión y se comparten entre las cuentas que usen esa instalación. No se envían al registro central. Cuando consultas el resumen, el servidor recibe el período solicitado para calcularlo.
+
 ## Tus derechos
 
 Puedes conocer, actualizar y rectificar tus datos, pedir prueba de la autorización, consultar su uso, revocarla y solicitar la supresión de tu correo. Escribe a [Ren tech](mailto:Rentechnocol2025@gmail.com) desde el correo correspondiente e indica tu solicitud. No adjuntes contraseñas, documentos bancarios ni claves del webhook. Conservamos el registro mientras sea necesario para su finalidad, sujeto a solicitudes de eliminación y a las obligaciones legales aplicables.

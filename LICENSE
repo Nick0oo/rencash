@@ -1,51 +1,147 @@
-Licencia de Uso Comunitario de Rencash 1.0
+LICENCIA DE USO COMUNITARIO DE RENCASH
+Versión 1.1 · 12 de diciembre de 2026
 
-Copyright © 2026 Ren tech y los respectivos autores de Rencash.
+Copyright © 2026 Ren tech y los demás titulares de derechos sobre Rencash.
+Se reservan los derechos que no se conceden expresamente.
 
-1. Permiso
+1. PARTES Y ALCANCE
 
-Los titulares de los derechos sobre el software y la documentación de Rencash
-te autorizan, sin regalías y en todo el mundo, a estudiarlos, ejecutarlos,
-copiarlos, modificarlos y compartirlos gratuitamente, en código fuente o
-compilado, bajo las condiciones siguientes.
+1.1. El Licenciante es cada titular de derechos sobre Rencash, únicamente
+respecto de los derechos que está facultado para conceder. El Licenciatario
+es la persona natural o jurídica que ejerce los permisos de esta licencia.
 
-Puedes alojar Rencash para uso personal, educativo, comunitario o para
-la operación interna de tu negocio. Puedes cobrar por tus propios bienes y
-servicios y usar Rencash para registrar esos cobros. Tus ingresos por las
-ventas de tu negocio te pertenecen. El uso de proveedores de infraestructura
-de pago para tu propia instalación está permitido.
+1.2. El Software comprende el código fuente, los ejecutables y la documentación
+de Rencash distribuidos con esta licencia. Una Versión Modificada es cualquier
+adaptación, traducción, bifurcación o transformación de dicho material.
 
-2. Límites comerciales
+1.3. Esta licencia regula el uso del Software. La contratación de alojamiento,
+el acceso a una instancia administrada y los servicios de terceros se rigen
+por las condiciones que correspondan a cada servicio.
 
-Sin una autorización previa y escrita de los titulares, no puedes vender,
-alquilar, sublicenciar a cambio de dinero ni cobrar por distribuir Rencash
-o una versión modificada. Tampoco puedes ofrecer a terceros el software
-como servicio de pago, cobrar por alojarlo para terceros, incluir su acceso
-en otro producto de pago ni percibir comisiones por operar el software para
-terceros. Estos límites se aplican también a las versiones con otra marca.
+2. CONCESIÓN DE DERECHOS
 
-3. Distribución y marca
+2.1. El Licenciante concede al Licenciatario una licencia mundial, gratuita
+y no exclusiva, por el plazo de protección de los derechos patrimoniales
+aplicables y sujeta a las condiciones de este documento, para ejecutar,
+estudiar, reproducir, modificar y distribuir el Software conforme a los
+artículos 3 a 5.
 
-Al redistribuir copias conserva esta licencia y los avisos de autoría.
-Identifica los cambios que hayas hecho y distribuye el software cubierto
-por esta licencia bajo estas mismas condiciones. Esta autorización no
-incluye el derecho a presentar una versión modificada como oficial, a usar
-las marcas de terceros ni a sugerir el respaldo de Ren tech o Factus.
+2.2. El ejercicio de un derecho que requiera esta autorización implica
+aceptar sus condiciones. Se mantienen intactos los usos y excepciones
+que la ley permita sin autorización de los titulares.
 
-4. Componentes y servicios independientes
+3. USOS AUTORIZADOS
 
-Las dependencias, fuentes y demás componentes de terceros se rigen por sus
-propias licencias. Esta licencia no da acceso a servidores, credenciales,
-cuentas, datos de usuarios, servicios de pago ni soporte. El responsable
-de cada instalación debe cumplir la normativa aplicable y las condiciones
-de los servicios que utiliza.
+3.1. Se permiten el uso personal, educativo, de investigación y comunitario,
+así como la evaluación técnica y la creación de Versiones Modificadas para
+los fines autorizados por esta licencia.
 
-5. Garantías, responsabilidad y terminación
+3.2. Se permite a profesionales, empresas y demás organizaciones utilizar
+el Software en sus operaciones internas. Pueden gestionar, validar y registrar
+los cobros de sus propios bienes y servicios, incluso con ánimo de lucro,
+en uno o más establecimientos. Esta licencia no establece regalías, límites
+de ventas ni comisiones a favor del Licenciante por esas operaciones.
 
-El software se ofrece tal cual, sin garantía de disponibilidad, seguridad,
-idoneidad ni exactitud. En la medida permitida por la ley, sus autores
-no responden por daños ni pérdidas derivados de su uso. Si incumples las
-condiciones de esta licencia cesan los permisos concedidos. Las disposiciones
-legales imperativas prevalecen.
+3.3. El Licenciatario puede instalar el Software en infraestructura propia
+o contratada, dar acceso a su personal y contratar asistencia para instalar,
+personalizar o mantener su instancia. El personal y los contratistas solo
+podrán actuar por cuenta del Licenciatario y dentro de los usos autorizados.
 
-Para solicitar permisos comerciales escribe a Rentechnocol2025@gmail.com.
+3.4. Los clientes de un comercio pueden utilizar los códigos QR y demás
+medios de pago que este genere para sus ventas. Esta interacción no constituye
+una oferta del Software como servicio a terceros.
+
+4. EXPLOTACIÓN COMERCIAL RESERVADA
+
+4.1. Los siguientes usos del Software original o de una Versión Modificada
+requieren autorización previa, expresa y escrita de los titulares de los
+derechos correspondientes o de su representante autorizado.
+
+  a) Vender, arrendar, sublicenciar por precio o cobrar por el acceso,
+     la descarga, la entrega o la distribución del Software.
+
+  b) Ofrecer a terceros una instancia administrada del Software a cambio
+     de una tarifa, suscripción, comisión u otra contraprestación.
+
+  c) Explotar el Software para prestar a terceros un servicio remunerado
+     de gestión, procesamiento o validación de sus cobros, incluso si la
+     remuneración se calcula por transacción, usuario o establecimiento.
+
+  d) Incluir el acceso al Software como parte de un producto o servicio
+     de pago, aunque se ofrezca sin precio separado o bajo otra marca.
+
+4.2. El pago por infraestructura de propósito general o por el trabajo
+técnico descrito en el artículo 3.3 está permitido siempre que su objeto
+sea asistir al Licenciatario en una instalación bajo su control y no
+comercializar el acceso al Software.
+
+4.3. Una autorización comercial separada solo modifica estas condiciones
+en la medida en que lo disponga expresamente. El acceso al repositorio,
+una solicitud de información o el pago de servicios a un tercero no otorgan
+por sí solos derechos de explotación comercial.
+
+5. REDISTRIBUCIÓN Y MODIFICACIONES
+
+5.1. Se permite compartir gratuitamente copias del Software y Versiones
+Modificadas, en código fuente o ejecutable, siempre que se incluya esta
+licencia completa, se conserven los avisos de autoría y se identifiquen
+claramente las modificaciones y su procedencia.
+
+5.2. El material cubierto y sus modificaciones deben distribuirse bajo
+estas mismas condiciones. Las personas que reciban una copia obtienen
+los permisos de esta licencia de los respectivos titulares. No se permite
+imponer restricciones adicionales sobre los derechos aquí concedidos.
+
+5.3. Cada autor conserva los derechos que le correspondan sobre sus aportes
+originales. Esta licencia no transfiere la titularidad de los derechos
+del Licenciante ni implica renuncia a los derechos morales de autor.
+
+6. MARCAS, DATOS Y SERVICIOS EXTERNOS
+
+6.1. La licencia permite identificar verazmente la procedencia del Software
+y conservar sus avisos y marcas en copias legítimas. No autoriza presentar
+una distribución modificada como oficial, atribuirle el respaldo de Ren tech
+o Factus ni usar sus signos distintivos para promocionar servicios ajenos.
+
+6.2. Los componentes de terceros conservan sus respectivas licencias.
+El acceso a Factus Pay, a la infraestructura de alojamiento y a los sistemas
+de pago exige cumplir los requisitos de sus respectivos proveedores.
+
+6.3. Esta licencia no confiere derechos sobre cuentas, credenciales, datos
+personales ni información transaccional. Quien administre una instalación
+debe adoptar las medidas de seguridad y cumplir las obligaciones de
+información y protección de datos que le correspondan. La autorización
+para tratar datos personales es independiente de esta licencia.
+
+7. GARANTÍAS Y RESPONSABILIDAD
+
+7.1. El Software se entrega en su estado actual. En cuanto lo permita la ley,
+el Licenciante no garantiza disponibilidad continua, ausencia de errores,
+idoneidad para un fin específico ni compatibilidad futura con servicios
+externos. Esta licencia no impone obligaciones de soporte o actualización.
+
+7.2. En la máxima medida permitida por la ley, el Licenciante no responde
+por daños derivados del uso o de la imposibilidad de uso del Software,
+incluidas pérdidas de datos, interrupciones o fallos de terceros. Esta
+cláusula no limita derechos irrenunciables ni excluye responsabilidades
+que legalmente no puedan limitarse.
+
+8. TERMINACIÓN Y VERSIONES
+
+8.1. El incumplimiento de estas condiciones extingue los permisos concedidos
+al infractor. Este deberá cesar los usos que dependan de la autorización,
+sin perjuicio de los derechos que la ley le reconozca. La terminación no
+afecta a terceros que hayan recibido legítimamente una copia y cumplan
+las condiciones de su propia licencia.
+
+8.2. Cada publicación se rige por la versión de la licencia que la acompaña.
+La publicación de una versión posterior no modifica retroactivamente los
+permisos otorgados sobre copias anteriores.
+
+8.3. Si una disposición se considera inaplicable, las restantes conservarán
+su eficacia en la medida permitida por la ley.
+
+9. CONTACTO
+
+Las solicitudes de autorización comercial pueden dirigirse a Ren tech
+en Rentechnocol2025@gmail.com.
