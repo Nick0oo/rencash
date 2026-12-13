@@ -3,7 +3,7 @@
     "name": "Rencash",
     "slug": "rencash",
     "scheme": "rencash",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "automatic",
@@ -12,7 +12,7 @@
       "bundleIdentifier": "com.rencash.app"
     },
     "android": {
-      "versionCode": 2,
+      "versionCode": 3,
       "package": "com.rencash.app",
       "adaptiveIcon": {
         "backgroundColor": "#D6FA72",

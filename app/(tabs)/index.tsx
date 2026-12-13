@@ -4,6 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
 import { ArrowRight, ChevronRight, Clock3, Copy as Duplicate, Share2, Unplug } from 'lucide-react-native';
 import { font, usePalette } from '@/theme/merchant';
+import { useDeviceSettings } from '@/theme/device';
 import {
   Action,
   Copy,
@@ -22,7 +23,7 @@ import { Balance } from '@/components/merchant-pilot/balance';
 import { closingReport, periods } from '@/components/merchant-pilot/summary';
 import { dateLabel, money, stateOf } from '@/components/merchant-pilot/money';
 import { Status } from '@/components/merchant-pilot/receipt';
-import type { Period, HistoryItem, Summary } from '@/components/merchant-pilot/api';
+import type { HistoryItem, Summary } from '@/components/merchant-pilot/api';
 
 type Snapshot = { summary: Summary; recent: HistoryItem[] };
 
@@ -30,13 +31,28 @@ export default function Dashboard() {
   const { api, token, principal } = useMerchant();
   const { status } = useFactus();
   const c = usePalette();
-  const [period, setPeriod] = useState<Period>('week');
+  const { preferences: { period, hideOnReturn }, change } = useDeviceSettings();
   const [snapshot, setSnapshot] = useState<Snapshot>();
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState('');
   const retry = useRef<(() => Promise<void>) | null>(null);
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(hideOnReturn);
   const needsSetup = status && status.connection !== 'connected';
+  useFocusEffect(
+    useCallback(() => {
+      if (!hideOnReturn) return;
+      const conceal = () => setHidden(true);
+      conceal();
+      const subscription = AppState.addEventListener('change', state => {
+        if (state !== 'active') conceal();
+      });
+      const blur = Platform.OS === 'android' ? AppState.addEventListener('blur', conceal) : null;
+      return () => {
+        subscription.remove();
+        blur?.remove();
+      };
+    }, [hideOnReturn]),
+  );
   useFocusEffect(
     useCallback(() => {
       let active = true;
@@ -107,12 +123,12 @@ export default function Dashboard() {
             <Pressable
               key={key}
               accessibilityRole="button"
-              accessibilityState={{ selected: period === key }}
+                aria-selected={period === key}
               onPress={() => {
                 if (key !== period) {
                   setFeedback('');
                   setError('');
-                  setPeriod(key);
+                  change({ period: key });
                 }
               }}
               style={{

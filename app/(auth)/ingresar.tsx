@@ -106,7 +106,7 @@ export default function SignIn() {
         <View style={{ gap: 4 }}>
           <Pressable
             accessibilityRole="checkbox"
-            accessibilityState={{ checked: accepted }}
+            aria-checked={accepted}
             disabled={busy}
             onPress={() => setAccepted(!accepted)}
             style={{ flexDirection: 'row', gap: 10, paddingVertical: 6 }}

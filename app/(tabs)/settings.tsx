@@ -32,6 +32,7 @@ import {
 } from '@/components/merchant-pilot/kit';
 import { useFactus } from '@/components/merchant-pilot/factus';
 import { useMerchant } from '@/components/merchant-pilot/session';
+import { PreferencesPanel } from '@/components/merchant-pilot/preferences';
 
 const simulator = 'https://pay-api-sandbox.factus.com.co/simulator';
 
@@ -167,9 +168,10 @@ export default function Settings() {
       </View>
 
       <View style={section}>
-        <Copy kind="section" accessibilityRole="header">
-          Factus Pay
-        </Copy>
+        <PreferencesPanel />
+      </View>
+      <View style={section}>
+        <Copy kind="section" accessibilityRole="header">Factus Pay</Copy>
         <Copy tone="muted">
           Estás en el entorno de pruebas. Los pagos con estos QR no mueven dinero real.
         </Copy>

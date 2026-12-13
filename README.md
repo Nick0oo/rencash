@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nick0oo/rencash/releases/download/v1.1.0/Rencash.apk"><img src="docs/assets/android.svg" alt="Descargar Rencash para Android" height="48"></a>
+  <a href="https://github.com/Nick0oo/rencash/releases/download/v1.2.0/Rencash.apk"><img src="docs/assets/android.svg" alt="Descargar Rencash para Android" height="48"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nick0oo/rencash/releases/tag/v1.1.0">Versión 1.1.0 y firma</a> ·
+  <a href="https://github.com/Nick0oo/rencash/releases/tag/v1.2.0">Versión 1.2.0 y firma</a> ·
   <a href="#iphone-y-ipad">iPhone y iPad</a> ·
   <a href="#instalar-tu-servidor">Instalar tu servidor</a> ·
   <a href="#primer-cobro">Primer cobro</a> ·
@@ -59,12 +59,12 @@ El último comando imprime la URL y, en la primera instalación, la ubicación d
 
 ### Android
 
-Instala la [APK firmada para Android 7 o superior](https://github.com/Nick0oo/rencash/releases/download/v1.1.0/Rencash.apk). Funciona sin Expo Go. **Verifica el servidor sugerido antes de iniciar sesión**. Para usar el tuyo, pega su dirección HTTPS sin `/ingresar`. Puedes cambiarla al cerrar sesión desde Configuración.
+Instala la [APK firmada para Android 7 o superior](https://github.com/Nick0oo/rencash/releases/download/v1.2.0/Rencash.apk). Funciona sin Expo Go. **Verifica el servidor sugerido antes de iniciar sesión**. Para usar el tuyo, pega su dirección HTTPS sin `/ingresar`. Puedes cambiarla al cerrar sesión desde Configuración.
 
 <details>
 <summary>Comprobar la descarga y la firma</summary>
 
-Compara el hash con [SHA256SUMS.txt](https://github.com/Nick0oo/rencash/releases/download/v1.1.0/SHA256SUMS.txt). Si tienes las herramientas de Android, comprueba también el certificado.
+Compara el hash con [SHA256SUMS.txt](https://github.com/Nick0oo/rencash/releases/download/v1.2.0/SHA256SUMS.txt). Si tienes las herramientas de Android, comprueba también el certificado.
 
 ```powershell
 Get-FileHash .\Rencash.apk -Algorithm SHA256
@@ -89,14 +89,23 @@ Abre `/ingresar` en Safari. Toca **Compartir → Añadir a pantalla de inicio �
 
 Abre la misma dirección en el computador. Si tienes el QR en pantalla, usa la cámara de tu teléfono desde el simulador del siguiente paso.
 
+## Personalizar Inicio
+
+<p align="center">
+  <img src="docs/screenshots/configuracion.png" alt="Configuración con el tema claro seleccionado" width="35%">
+  &nbsp;
+  <img src="docs/screenshots/configuracion-oscura.png" alt="Configuración con el tema oscuro seleccionado" width="35%">
+</p>
+
+En **Configuración → Apariencia**, elige **Claro**, **Oscuro** o **Sistema**. Con Sistema, Rencash cambia de tema junto con tu dispositivo.
+
+Si atiendes a clientes con la pantalla a la vista, activa **Ocultar montos al volver**. Cada vez que regreses a Inicio, tus importes y el gráfico quedarán ocultos hasta que toques el ojo. El historial y la pantalla de cobro siguen mostrando las cifras que necesitas para atender la venta.
+
+Inicio recuerda si estabas mirando hoy, los últimos 7 días o los últimos 30. Estas preferencias se guardan en el dispositivo o navegador y permanecen al cerrar sesión.
+
 ## Cambiar de teléfono
 
 En **Configuración → Servidor**, copia la dirección antes de cerrar la sesión. Abre Rencash en el nuevo teléfono, usa la misma dirección y entra con la misma cuenta. Conservas el historial y la conexión con Factus.
-
-<table>
-<tr>
-<td width="34%"><img src="docs/screenshots/configuracion.png" alt="Configuración del comercio y botón para copiar la dirección del servidor"></td>
-<td>
 
 **¿Dónde están mis datos?**
 
@@ -110,13 +119,9 @@ El proveedor envía el aviso a una dirección HTTPS pública. El servidor lo rec
 
 Sí. Cambiar la dirección te conecta a otra instalación. Para trasladar cuentas y cobros entre servidores hace falta una migración independiente.
 
-</td>
-</tr>
-</table>
-
 ## Primer cobro
 
-1. **Abre tu comercio.** Crea una cuenta con el nombre del negocio, correo y contraseña. Lee el aviso, confirma la autorización del correo y crea la cuenta. Puedes conectar Factus después.
+1. **Abre tu comercio.** Ingresa el nombre del negocio, correo y contraseña. Lee el aviso, confirma la autorización del correo y crea la cuenta. Puedes conectar Factus después.
 2. **Conecta Factus Pay.** En Configuración, arriba a la derecha, guarda y comprueba tus credenciales de pruebas. Son independientes de tu cuenta de Rencash.
 3. **Activa los avisos.** Genera la URL y la clave en **Configurar webhook**. La clave aparece una sola vez. Guarda ambos valores en el [panel de Factus Pay](https://pay-api-sandbox.factus.com.co/login). Cada compañía admite una URL. Revisa la anterior antes de reemplazarla.
 4. **Genera el QR.** Toca **Cobrar**, escribe `34500`, añade la nota `Mesa 4` y revisa el total. Puedes cobrar entre $10.000 y $12.100.000 COP. El QR dura hasta 20 minutos.
@@ -172,4 +177,4 @@ El registro admite cuentas nuevas sin verificar la propiedad del correo y todav�
 
 Rencash se publica como **código disponible bajo la [Licencia de Uso Comunitario](LICENSE)**. Puedes estudiar, modificar, compartir gratuitamente y alojar el software para tu negocio. Puedes cobrar por tus propios productos. Vender Rencash, ofrecer su alojamiento de pago a terceros o cobrar comisiones por operar la plataforma requiere autorización escrita. Estas restricciones comerciales quedan fuera de la [definición de código abierto de la OSI](https://opensource.org/osd).
 
-Para datos personales o permisos comerciales, escribe a [Ren tech](mailto:Rentechnocol2025@gmail.com). Nunca publiques información privada en un issue.
+Consulta los [ejemplos de uso comercial y cómo solicitar autorización](docs/licencia-comercial.md). Para datos personales o permisos comerciales, escribe a [Ren tech](mailto:Rentechnocol2025@gmail.com). Nunca publiques información privada en un issue.

@@ -1,4 +1,4 @@
-import { useColorScheme } from 'react-native';
+import { useDeviceSettings } from './device';
 
 export const brand = { forest: '#123B33', lime: '#D6FA72', jade: '#197256', white: '#FFFFFF' };
 const light = {
@@ -35,6 +35,6 @@ const dark = {
   danger: '#FFADA5',
   dangerBg: '#492626',
 };
-export const usePalette = () => (useColorScheme() === 'dark' ? dark : light);
+export const usePalette = () => (useDeviceSettings().mode === 'dark' ? dark : light);
 export const font = { normal: 'Manrope_500Medium', bold: 'Manrope_700Bold', heavy: 'Manrope_800ExtraBold' };
 export const sizes = { caption: 13, body: 15, button: 16, section: 20, title: 31, amount: 48 };
