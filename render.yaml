@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: rencash
+    runtime: docker
+    region: virginia
+    plan: starter
+    autoDeployTrigger: 'off'
+    healthCheckPath: /healthz
+    preDeployCommand: node services/pilot-api/src/render-prepare.mjs
+    envVars:
+      - key: DATABASE_OWNER_URL
+        fromDatabase:
+          name: rencash-postgres
+          property: connectionString
+      - key: DATABASE_RUNTIME_PASSWORD
+        generateValue: true
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: VAULT_KEY_BASE64
+        generateValue: true
+
+databases:
+  - name: rencash-postgres
+    region: virginia
+    plan: 0.1c-256mb
+    diskSizeGB: 1
+    postgresMajorVersion: '17'
+    databaseName: rencash
+    ipAllowList: []

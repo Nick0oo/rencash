@@ -1,0 +1,57 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+.wrangler/
+.dev.vars*
+!/.dev.vars.example
+/.amplify-hosting/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.apk
+*.orig.*
+*.jks
+*.dpapi
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local credentials
+.env*
+!.env.example
+!.env.*.example
+
+# typescript
+*.tsbuildinfo
+
+app-example
+
+# generated native folders
+/ios
+/android
+# Local AI runtime state
+.atl/
+/.agents/skills/
+/.aider-desk/skills/
+/bna-ui.zip

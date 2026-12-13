@@ -1,0 +1,7 @@
+# Pilot HTTPS transport
+
+`createPilotHttpsServer({ origin, tls, merchant, factus })` returns an unbound Node HTTPS server. `origin` must be the canonical HTTPS origin, with no trailing slash, path, or credentials. `tls` is passed to Node's `https.createServer`; provisioning, TLS policy, private material and `listen`/shutdown belong to the caller. Both handler functions receive a Web `Request` and return a Web `Response`. The caller must inject the bearer-only merchant and authenticated Factus callback handlers; this transport does not implement authentication or mount Better Auth. Only `/v1/merchant` and `/integrations/factus/{endpointId}/webhook` are dispatched (including subpaths of the first).
+
+`createHttpsHandler({ origin, merchant, factus })` is the explicit Node request/response seam for offline tests, not proof of TLS. Both entry points reject unencrypted sockets and mismatched Host; forwarded origin metadata is ignored and stripped. Request bodies are limited to 16 KiB and 30 seconds. Responses stream with backpressure, preserving distinct Set-Cookie fields and forcing no-store. Neither function logs requests or failures.
+
+Run offline fixtures with `node --test services/pilot-https/test/https.test.mjs`. They use synthetic streams and do not exercise an actual TLS handshake or listener. A genuine loopback TLS test requires separate parent authorization, caller-owned certificate fixtures and a composed listener; no key material or listener is included here.
