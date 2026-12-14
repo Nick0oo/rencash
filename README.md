@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nick0oo/rencash/releases/download/v1.2.0/Rencash.apk"><img src="docs/assets/android.svg" alt="Descargar Rencash para Android" height="48"></a>
+  <a href="https://rencash-android.pages.dev/Rencash.apk"><img src="docs/assets/android.svg" alt="Descargar Rencash para Android" height="48"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Nick0oo/rencash/releases/tag/v1.2.0">Versión 1.2.0 y firma</a> ·
+  <a href="#android">Android y firma</a> ·
   <a href="#iphone-y-ipad">iPhone y iPad</a> ·
   <a href="#instalar-tu-servidor">Instalar tu servidor</a> ·
   <a href="#primer-cobro">Primer cobro</a> ·
@@ -59,12 +59,12 @@ El último comando imprime la URL y, en la primera instalación, la ubicación d
 
 ### Android
 
-Instala la [APK firmada para Android 7 o superior](https://github.com/Nick0oo/rencash/releases/download/v1.2.0/Rencash.apk). Funciona sin Expo Go. **Verifica el servidor sugerido antes de iniciar sesión**. Para usar el tuyo, pega su dirección HTTPS sin `/ingresar`. Puedes cambiarla al cerrar sesión desde Configuración.
+Instala la [APK firmada para Android 7 o superior](https://rencash-android.pages.dev/Rencash.apk). Funciona sin Expo Go. **El campo de servidor empieza vacío.** Pega la dirección HTTPS que obtuviste al desplegar Rencash o que te dio tu administrador, sin `/ingresar`. La app recuerda el servidor al actualizar. Puedes cambiarlo al cerrar sesión desde Configuración.
 
 <details>
 <summary>Comprobar la descarga y la firma</summary>
 
-Compara el hash con [SHA256SUMS.txt](https://github.com/Nick0oo/rencash/releases/download/v1.2.0/SHA256SUMS.txt). Si tienes las herramientas de Android, comprueba también el certificado.
+Compara el hash con [SHA256SUMS.txt](https://rencash-android.pages.dev/SHA256SUMS.txt). Si tienes las herramientas de Android, comprueba también el certificado.
 
 ```powershell
 Get-FileHash .\Rencash.apk -Algorithm SHA256

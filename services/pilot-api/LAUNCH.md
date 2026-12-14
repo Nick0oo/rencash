@@ -25,7 +25,7 @@ Set `DATABASE_URL`, `RENCASH_ORIGIN`, `AUTH_SECRET`, `VAULT_KEY_HEX` (stable sec
 
 The listener binds to `127.0.0.1`. For a phone test, put a Cloudflare Quick Tunnel on that port and use its HTTPS origin for `RENCASH_ORIGIN`. `/healthz` reports process liveness after successful startup.
 
-`pnpm pilot` runs this setup on Windows. It uses one tunnel for the API, Expo web and Expo Go, with localhost.run as a fallback to Cloudflare. For a manual web setup, export with `npx expo export --platform web --output-dir dist` and set `EXPO_WEB_DIR`. To use Expo Go on the same tunnel, set `EXPO_METRO_PORT` on the API and start Metro on that loopback port. Set both `EXPO_PACKAGER_PROXY_URL` and `EXPO_PUBLIC_RENCASH_API_ORIGIN` on Metro to the public HTTPS origin.
+`pnpm pilot` runs this setup on Windows. It uses one tunnel for the API, Expo web and Expo Go, with localhost.run as a fallback to Cloudflare. For a manual web setup, export with `npx expo export --platform web --output-dir dist` and set `EXPO_WEB_DIR`. To use Expo Go on the same tunnel, set `EXPO_METRO_PORT` on the API and start Metro on that loopback port. Set `EXPO_PACKAGER_PROXY_URL` on Metro to the public HTTPS origin and enter that origin in the app when prompted.
 
 Merchant onboarding uses `POST /v1/merchant/register`, followed by a separate sign-in. Anyone with the URL can register. The pilot accepts new Factus Sandbox collections from COP 10,000 and asks Factus for a 20-minute QR. After a callback, the launcher queries Factus for the matching paid collection before marking the webhook verified.
 

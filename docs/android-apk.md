@@ -40,6 +40,10 @@ The script generates the `android/` directory on the first run. After changing t
 
 Enable Windows long paths before building on Windows. The script selects CMake 3.31.6 for that build so its bundled Ninja can use long paths. [Expo troubleshooting for Windows paths](https://docs.expo.dev/troubleshooting/windows-long-paths/)
 
-You can set `EXPO_PUBLIC_RENCASH_API_ORIGIN` in your shell before building to suggest a public HTTPS server. Users can edit this field on first launch or switch servers after signing out. The APK exposes this value. The build reads shell variables and ignores local `.env` files.
+The server field starts empty. The app saves the HTTPS origin on the device only after a successful connection. Updating the APK keeps the selected server. The web app uses the origin it was opened from.
 
 This preview uses Expo's bundled debug signing key for sideloading. Use a private release signing key for production distribution. [Expo local production builds](https://docs.expo.dev/guides/local-app-production/)
+
+## Publish the signed APK separately
+
+After verifying your production signature, run `node scripts/android-download.mjs path/to/Rencash.apk`. Deploy only the printed folder to a dedicated Cloudflare Pages project with `pnpm exec wrangler pages deploy <folder> --project-name <project> --branch main`. This serves `/Rencash.apk` and `/SHA256SUMS.txt` together. It does not host the merchant API.

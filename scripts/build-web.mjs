@@ -8,7 +8,7 @@ export function buildWeb(directory) {
     ['node_modules/expo/bin/cli', 'export', '--platform', 'web', '--clear', '--max-workers', '2', '--output-dir', directory],
     {
       stdio: 'inherit',
-      env: { ...process.env, CI: '1', EXPO_PUBLIC_RENCASH_API_ORIGIN: '', EXPO_NO_DOTENV: '1' },
+      env: { ...process.env, CI: '1', EXPO_NO_DOTENV: '1' },
     },
   );
 }

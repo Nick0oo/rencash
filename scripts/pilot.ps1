@@ -203,7 +203,6 @@ try {
     Invoke-Required pnpm @('install', '--frozen-lockfile')
     Invoke-Required npm @('ci', '--prefix', 'services/pilot-api', '--no-audit', '--no-fund')
     $expoCli = Join-Path $repo 'node_modules/expo/bin/cli'
-    $env:EXPO_PUBLIC_RENCASH_API_ORIGIN = ''
     Invoke-Required $node @($expoCli, 'export', '--platform', 'web', '--max-workers', '2', '--output-dir', $webDirectory)
 
     $ownerUrl = [Uri]$config.DATABASE_OWNER_URL
@@ -269,7 +268,6 @@ try {
     if (-not $web -or $web.StatusCode -ne 200) { throw 'The public Rencash web page did not become ready.' }
 
     $expoOrigin = $config.RENCASH_ORIGIN
-    $env:EXPO_PUBLIC_RENCASH_API_ORIGIN = $config.RENCASH_ORIGIN
     $env:EXPO_PACKAGER_PROXY_URL = $expoOrigin
     $env:CI = '1'
     $metro = Start-PilotProcess 'expo' $node @($expoCli, 'start', '--go', '--localhost', '--max-workers', '2', '--port', $expoPort)

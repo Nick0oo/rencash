@@ -16,7 +16,6 @@ import { sessionStorage } from './storage';
 import { Action, Copy, Field, Header, Notice, Page, Waiting, messageOf } from './kit';
 
 const originKey = 'rencash_server';
-const preset = process.env.EXPO_PUBLIC_RENCASH_API_ORIGIN;
 const webOrigin = Platform.OS === 'web' ? globalThis.location?.origin : undefined;
 type Draft = { amount: string; note?: string | null };
 type Pilot = {
@@ -35,7 +34,7 @@ const Context = createContext<Pilot | null>(null);
 
 export function PilotProvider({ children }: { children: ReactNode }) {
   const [origin, setOrigin] = useState<string | null | undefined>(webOrigin);
-  const [input, setInput] = useState(preset || '');
+  const [input, setInput] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   useEffect(() => {
@@ -79,8 +78,8 @@ export function PilotProvider({ children }: { children: ReactNode }) {
         <Header />
         <Copy kind="title">Conecta tu servidor</Copy>
         <Copy tone="muted">
-          Confirma la dirección de Rencash o escribe la de tu instalación. Este servidor recibirá tus
-          credenciales y guardará los datos de tu negocio.
+          Escribe la dirección HTTPS de tu instalación de Rencash. Comprueba que sea de confianza
+          antes de continuar. Este servidor recibirá tus credenciales y los datos de tu negocio.
         </Copy>
         <Field
           icon={Server}
@@ -88,24 +87,11 @@ export function PilotProvider({ children }: { children: ReactNode }) {
           keyboardType="url"
           value={input}
           onChangeText={setInput}
-          placeholder="https://cobros.ejemplo.com"
         />
         <Notice>{error}</Notice>
-        <Action busy={busy} onPress={connect}>
+        <Action busy={busy} disabled={!input.trim()} onPress={connect}>
           Conectar
         </Action>
-        {preset && input !== preset && (
-          <Action
-            variant="plain"
-            disabled={busy}
-            onPress={() => {
-              setInput(preset);
-              setError('');
-            }}
-          >
-            Usar servidor sugerido
-          </Action>
-        )}
       </Page>
     );
   return (
@@ -116,7 +102,7 @@ export function PilotProvider({ children }: { children: ReactNode }) {
         webOrigin
           ? undefined
           : () => {
-              setInput(origin);
+              setInput('');
               setError('');
               setOrigin(null);
             }
