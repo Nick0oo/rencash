@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="304" viewBox="0 0 1120 304" role="img" aria-labelledby="title">
+  <title id="title">Rencash · Gestor y validador de cobros Bre-B con Factus Pay</title>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle r="1.4" cx="3" cy="3" fill="#ffffff" opacity=".24"/></pattern>
+    <clipPath id="frame"><rect width="1120" height="304" rx="28"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="#1826bc" d="M0 0h1120v304H0z"/>
+    <circle cx="910" cy="128" r="283" fill="url(#dots)"/>
+    <g fill="none" stroke="#0580e7" stroke-width="1.5">
+      <circle cx="884" cy="143" r="178"/><circle cx="884" cy="143" r="214"/><circle cx="884" cy="143" r="250"/>
+    </g>
+    <g transform="translate(62 74) scale(2.2)">
+      <rect width="40" height="40" rx="13" fill="#ffffff"/>
+      <path d="M9 29V17Q9 10 16 10H30L24 16H18Q15 16 15 19V23L9 29ZM17 29V22Q17 18 21 18H30L24 24H23L17 30Z" fill="#1826bc"/>
+    </g>
+    <g font-family="Arial,Helvetica,sans-serif">
+      <text x="169" y="153" fill="#fff" font-size="100" font-weight="bold" letter-spacing="-5">rencash</text>
+      <text x="64" y="223" fill="#f7f8f9" font-size="25">Gestor y validador de cobros Bre-B con Factus Pay</text>
+    </g>
+    <g stroke="#131314" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <g transform="rotate(-15 810 155)">
+        <rect x="708" y="92" width="216" height="139" rx="21" fill="#131314"/>
+        <rect x="703" y="84" width="216" height="139" rx="21" fill="#0580e7"/>
+        <path d="M705 110h212v25H705z" fill="#131314"/>
+        <path d="M728 192h40m15 0h14" stroke-width="8"/>
+      </g>
+      <g transform="rotate(9 900 152)">
+        <path d="M808 269V51q0-20 20-20h144q20 0 20 20v218l-23-14-23 14-23-14-23 14-23-14-23 14-23-14z" fill="#f7f8f9"/>
+        <text x="900" y="83" font-family="Arial,Helvetica,sans-serif" font-size="34" text-anchor="middle" font-weight="bold" fill="#1826bc" stroke="none">$ 34.500</text>
+        <path d="M831 103h138" stroke-width="3" stroke-dasharray="3 8" opacity=".45"/>
+        <g stroke-width="9" fill="none">
+          <path d="M854 130h34v34h-34zM912 130h34v34h-34zM854 188h34v34h-34z"/>
+          <path d="M870 147h2m56 0h2m-60 58h2m40-17h11v16h23m-34 17h4m30-33h1"/>
+        </g>
+      </g>
+      <circle cx="983" cy="220" r="50" fill="#131314"/>
+      <circle cx="978" cy="213" r="50" fill="#ffffff"/>
+      <path d="M955 213l16 16 31-34" stroke-width="11" fill="none"/>
+    </g>
+    <path d="M1049 79l5 16 16 5-16 5-5 16-5-16-16-5 16-5zM735 32l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#ffffff"/>
+  </g>
+</svg>

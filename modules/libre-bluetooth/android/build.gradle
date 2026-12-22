@@ -1,0 +1,26 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.rencash.librebluetooth'
+version = '1.0.0'
+
+def isLibreEdition = System.getenv('RENCASH_EDITION') == 'libre'
+
+android {
+  namespace "com.rencash.librebluetooth"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+  sourceSets {
+    main {
+      manifest.srcFile(
+        isLibreEdition
+          ? 'src/libre/AndroidManifest.xml'
+          : 'src/empty/AndroidManifest.xml'
+      )
+    }
+  }
+}

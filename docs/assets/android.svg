@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="48" viewBox="0 0 246 48">
+  <rect width="246" height="48" rx="14" fill="#1826BC"/>
+  <path d="M25 13v15m-6-6 6 6 6-6m-16 7v5h20v-5" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="47" y="30" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="bold">Descargar para Android</text>
+</svg>

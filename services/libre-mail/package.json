@@ -1,0 +1,13 @@
+{
+  "name": "rencash-libre-mail",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test worker.test.mjs"
+  },
+  "dependencies": {
+    "mailauth": "^8.2.2",
+    "postal-mime": "^4.2.2"
+  }
+}

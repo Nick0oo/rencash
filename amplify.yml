@@ -1,0 +1,15 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 24
+        - npm install --global pnpm@10.8.1
+        - pnpm install --frozen-lockfile
+    build:
+      commands:
+        - node scripts/amplify/build.mjs
+  artifacts:
+    baseDirectory: .amplify-hosting
+    files:
+      - '**/*'

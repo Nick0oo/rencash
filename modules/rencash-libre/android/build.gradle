@@ -1,0 +1,26 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.rencash.libreengine'
+version = '1.0.0'
+
+def libreEdition = System.getenv('RENCASH_EDITION') == 'libre'
+
+android {
+  namespace 'com.rencash.libreengine'
+
+  buildFeatures {
+    buildConfig true
+  }
+
+  defaultConfig {
+    consumerProguardFiles 'consumer-rules.pro'
+    buildConfigField 'boolean', 'LIBRE_EDITION', libreEdition.toString()
+  }
+
+  sourceSets.main.manifest.srcFile(libreEdition
+    ? 'src/main/AndroidManifest.libre.xml'
+    : 'src/main/AndroidManifest.xml')
+}

@@ -1,0 +1,23 @@
+{
+  "name": "rencash",
+  "main": "services/pilot-cloudflare/src/main.mjs",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "fetch_redirect_error"],
+  "workers_dev": true,
+  "triggers": { "crons": ["0 13 * * *"] },
+  "preview_urls": false,
+  "vars": { "RENCASH_ORIGIN": "" },
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "./dist/cloudflare-web",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "STORE", "class_name": "RencashStore" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RencashStore"] }],
+  "ratelimits": [
+    { "name": "AUTH_LIMITER", "namespace_id": "1701", "simple": { "limit": 15, "period": 60 } }
+  ]
+}

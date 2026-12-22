@@ -1,0 +1,2 @@
+export const PILOT_MINIMUM_AMOUNT_COP = 10_000;
+export const MAXIMUM_AMOUNT_COP = 12_100_000;
