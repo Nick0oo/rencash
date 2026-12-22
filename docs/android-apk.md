@@ -12,7 +12,7 @@ Official **1.3.0** APKs are all signed with the **same official Rencash release 
 - **Local** (free for own use · Android 7.0 / API 24+): `https://rencash-android.pages.dev/Rencash-Local.apk`
 - **Pro** (exclusively paid, managed by Rencash · Android 7.0 / API 24+): `https://rencash-android.pages.dev/Rencash.apk`
 
-Official **Pro** points directly to `https://rencash.nico-salas2205.workers.dev` with **no server URL setup**. It requires manual commercial activation by Rencash via [WhatsApp](https://wa.me/573138467773); accounts are created with an invitation/activation code provided by the Rencash team, email, and phone number. In 1.3.0, **Factus Pay runs in Sandbox** and **WhatsApp templates are under review**.
+Official **Pro** points directly to `https://rencash.nico-salas2205.workers.dev` with **no server URL setup**. It requires manual commercial activation by Rencash via [WhatsApp](https://wa.me/573138467773); accounts are created with an invitation/activation code provided by the Rencash team, email, and phone number. Factus Pay supports live payments in production. Check [which environment the app uses](ediciones.md#pagos-reales-y-pruebas) before taking a payment. WhatsApp templates are under review.
 
 Local builds written to `dist/android/rencash-preview.apk` or `dist/android/rencash-*.apk` use Expo's debug signing key and are **test builds only**.
 

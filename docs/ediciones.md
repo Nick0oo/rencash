@@ -9,11 +9,11 @@ La aplicación usa un solo proyecto Expo y genera tres paquetes independientes. 
 | Edición | Paquete Android | Modelo y requisitos | Descarga oficial 1.3.0 | Para empezar |
 | --- | --- | --- | --- | --- |
 | [Libre](#probar-libre) | `com.rencash.libre` | Gratis para uso propio · Android 8+ | [Rencash-Libre.apk](https://rencash-android.pages.dev/Rencash-Libre.apk) | Crea la cuenta en el dispositivo. Activa el lector solo si quieres escuchar avisos. |
-| [Local](#probar-local) | `com.rencash.local` | Gratis para uso propio · Android 7+ | [Rencash-Local.apk](https://rencash-android.pages.dev/Rencash-Local.apk) | Crea la cuenta en el dispositivo y conecta tu usuario de Factus Pay Sandbox. |
+| [Local](#probar-local) | `com.rencash.local` | Gratis para uso propio · Android 7+ | [Rencash-Local.apk](https://rencash-android.pages.dev/Rencash-Local.apk) | Crea la cuenta en el dispositivo y conecta tu usuario de Factus Pay. |
 | [Pro](#probar-pro) | `com.rencash.app` | Exclusivamente de pago · Administrado por Rencash · Android 7+ | [Rencash.apk](https://rencash-android.pages.dev/Rencash.apk) | Contrata por [WhatsApp](https://wa.me/573138467773), recibe tu código de activación y crea tu cuenta con correo y teléfono (sin configurar servidor). |
 
 > [!NOTE]
-> En la versión **1.3.0**, **Factus Pay opera en Sandbox** (pruebas sin dinero real) y las **plantillas de WhatsApp de Rencash Pro están en revisión**.
+> Consulta el [entorno de Factus Pay](#pagos-reales-y-pruebas) antes de cobrar. Las plantillas de WhatsApp de Rencash Pro siguen en revisión.
 
 ## Conseguir la aplicación
 
@@ -42,14 +42,22 @@ Pasa el APK al teléfono y ábrelo. Si Android pide permiso para instalarlo, aut
 
 En Local y Libre, el registro envía el correo y la autorización al registro de Ren tech. La contraseña de la cuenta se comprueba en el dispositivo. Si la conexión con el registro falla, puedes volver a entrar con los datos que acabas de crear. La aplicación reintentará el envío al iniciar o recuperar la sesión durante siete días. Crear otra cuenta con el mismo correo en otro teléfono no sincroniza tus movimientos.
 
+## Pagos reales y pruebas
+
+En producción, **Factus Pay permite cobrar dinero real**. Para recibir un pago, necesitas una cuenta habilitada por Factus Pay y una integración conectada a producción. El QR tiene la misma estructura en ambos entornos. Consulta las [preguntas frecuentes de Factus Pay](https://pay-developers.factus.com.co/preguntas-frecuentes/) y las [direcciones de la API para crear recaudos](https://pay-developers.factus.com.co/recaudos/crear/).
+
+- **Libre** muestra el QR de tu cuenta y lee los avisos del banco en el mismo teléfono. Comprueba el abono en la aplicación bancaria antes de entregar el pedido.
+- **Local 1.3.0** se conecta directamente a la API de pruebas. **Pro** usa el entorno definido por su servidor, que en esta entrega apunta a pruebas. Una confirmación del simulador sirve para ensayar el flujo. No la cuentes como ingreso.
+- **Servidor propio**. Verifica a qué dirección se envían las solicitudes. Factus Pay usa `pay-api.factus.com.co` para producción y `pay-api-sandbox.factus.com.co` para pruebas. Cambiar únicamente las credenciales no cambia el destino de la integración.
+
 ## Probar Local
 
 <img src="screenshots/local-historial.png" alt="Cobro de prueba de 12 500 pesos que sigue en revisión después de restaurar la copia sin conexión" width="290">
 
 En esta prueba se restauró un cobro sin confirmación del banco. Por eso el historial lo muestra **En revisión**. Si vas a restaurar antes de conectar Factus, toca **Configurar más tarde** al iniciar la aplicación.
 
-1. Conecta Factus Pay Sandbox en Configuración. Usa una cuenta de prueba separada si también operas Pro. Cada nueva autenticación de un mismo usuario invalida su token anterior según [Factus Pay](https://pay-developers.factus.com.co/autenticacion/).
-2. Crea un cobro de 10 000 COP y simula el pago en otro equipo. La consulta se repite con el QR abierto. También puedes tocar **Verificar pago**. Al volver al primer plano se consultan los cobros pendientes. Factus necesita internet y el [webhook es opcional](https://pay-developers.factus.com.co/webhooks/).
+1. Conecta Factus Pay en Configuración. Usa una cuenta de prueba separada si también operas Pro. Cada nueva autenticación de un mismo usuario invalida su token anterior según [Factus Pay](https://pay-developers.factus.com.co/autenticacion/).
+2. Crea un cobro de 10 000 COP y simula el pago en otro equipo. La consulta se repite con el QR abierto. También puedes tocar **Verificar pago**. Al volver al primer plano se consultan los cobros pendientes. Local consulta Factus Pay por internet sin recibir webhooks.
 3. Cierra la aplicación, desconecta internet y vuelve a iniciar sesión. Verifica el historial y los totales sin conexión. Una venta pendiente permanece pendiente hasta que Factus confirme referencia e importe.
 4. En **Configuración → Copia cifrada de ventas**, escribe una contraseña de al menos diez caracteres. Toca **Guardar en una carpeta** y elige una carpeta en el teléfono. También puedes usar **Compartir copia** para enviarla a otro lugar. El archivo `.rcl` admite hasta 32 MiB e incluye los datos de SQLite sin contraseñas, tokens ni sesiones.
 5. Para restaurar, primero guarda una copia de las ventas actuales. En el otro equipo crea la cuenta con el mismo correo. Escribe la contraseña del archivo en Configuración, toca **Restaurar copia** y selecciona el archivo. Verifica la cantidad de cobros antes de aceptar. La restauración sustituye las ventas locales.
@@ -80,7 +88,7 @@ Al contratar, recibes una invitación vinculada a tu correo. Tienes siete días 
 1. **Activación comercial manual.** Solicita la contratación y activación con el equipo Rencash por [WhatsApp (`https://wa.me/573138467773`)](https://wa.me/573138467773).
 2. **Instalación sin configurar servidor.** Instala la APK oficial [Rencash.apk](https://rencash-android.pages.dev/Rencash.apk) (Android 7+). La aplicación apunta directamente a `https://rencash.nico-salas2205.workers.dev`, por lo que no pide configurar ninguna dirección de servidor.
 3. **Crear cuenta e iniciar sesión.** Crea la cuenta usando el **código de activación (invitación)** entregado por el equipo Rencash, junto con el correo electrónico, el celular colombiano del dueño y la contraseña; después inicia sesión.
-4. **Factus Pay Sandbox y resumen por WhatsApp.** Conecta tus credenciales de **Factus Pay Sandbox** y configura el webhook en el panel de Factus. En Configuración puedes gestionar el resumen diario de ayer (que usa el día de creación del cobro en Colombia y el estado confirmado al generar el reporte). Las **plantillas de WhatsApp están actualmente en revisión**; consulta los detalles en la [guía de WhatsApp](whatsapp.md).
+4. **Factus Pay y resumen por WhatsApp.** Para este ejercicio usa las credenciales y el panel de pruebas de Factus Pay. Configura el webhook de Pro. En Configuración puedes activar el resumen diario de los cobros creados ayer en Colombia y confirmados al preparar el reporte. Revisa los requisitos en la [guía de WhatsApp](whatsapp.md).
 
 > [!NOTE]
 > **Servidor comunitario (distinto de Pro administrado):** si despliegas el software de servidor comunitario del repositorio en [Cloudflare](cloudflare.md) o [Render](deploy.md) para uso propio de tu negocio bajo la [Elastic License 2.0](../LICENSE), esa instancia es independiente del servicio oficial Pro administrado por Rencash. La interfaz web usa el origen de la instalación. Mantén las claves de Kapso fuera de la app y del código fuente.

@@ -20,7 +20,7 @@ La app no envía al registro central la contraseña, el código de activación, 
 
 ## En tu teléfono
 
-En **Local**, el historial de cobros se guarda en una base SQLite por cuenta. Las credenciales de conexión van directamente a Factus Pay (actualmente en entorno Sandbox) y el token de acceso se guarda en el almacenamiento protegido del sistema. Las copias cifradas incluyen los cobros, sus referencias y notas, sin las claves de acceso. La persona que tenga una copia y su contraseña puede leer esos datos.
+En **Local**, el historial de cobros se guarda en una base SQLite por cuenta. Las credenciales de conexión van directamente a Factus Pay (entorno de pruebas en Local 1.3.0) y el token de acceso se guarda en el almacenamiento protegido del sistema. Las copias cifradas incluyen los cobros, sus referencias y notas, sin las claves de acceso. La persona que tenga una copia y su contraseña puede leer esos datos.
 
 En **Libre**, el permiso de acceso a notificaciones permite a Android entregar avisos a la aplicación. El lector filtra los de las aplicaciones que habilites, verifica su procedencia y conserva datos de los movimientos sin almacenar el texto original. Puedes desautorizar el lector desde los ajustes de Android. El historial JSON que exportes contiene información de los movimientos sin cifrar. El envío a un segundo teléfono autorizado por Bluetooth incluye identificador de aviso, origen, hora e importe. El teléfono receptor conserva su copia.
 
@@ -36,7 +36,7 @@ Cuando solicitas el código o activas el cierre, el servicio usa Kapso y WhatsAp
 
 ## Servicio administrado Pro y servidores comunitarios
 
-El servicio **Rencash Pro oficial** (`https://rencash.nico-salas2205.workers.dev`), administrado por Rencash, guarda las cuentas, las sesiones, las credenciales cifradas de Factus, las notificaciones y los cobros de los comercios activos. Si utilizas el **software de servidor comunitario** en una instalación propia, esos datos se guardan en el servidor que tú administres; verifica siempre quién lo opera antes de ingresar información. Las solicitudes a Factus Pay (en Sandbox) están sujetas a las condiciones de ese proveedor.
+El servicio **Rencash Pro oficial** (`https://rencash.nico-salas2205.workers.dev`), administrado por Rencash, guarda las cuentas, las sesiones, las credenciales cifradas de Factus, las notificaciones y los cobros de los comercios activos. Si utilizas el **software de servidor comunitario** en una instalación propia, esos datos se guardan en el servidor que tú administres; verifica siempre quién lo opera antes de ingresar información. Las solicitudes a Factus Pay están sujetas a las condiciones de ese proveedor. Consulta el [entorno de cada instalación](docs/ediciones.md#pagos-reales-y-pruebas) antes de ingresar tus datos.
 
 Cuando Ren tech administra el servicio oficial Pro, puede consultar desde un panel privado el identificador y correo del comercio y el número de cobros confirmados por mes de creación, para gestionar y calcular el uso del servicio. El panel no muestra los importes ni el detalle de los cobros. El conteo excluye instalaciones comunitarias de terceros. El servidor necesita procesar los importes y las referencias para operar, aunque esos datos no se muestren en el panel.
 

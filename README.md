@@ -21,6 +21,8 @@
 
 ## Elige tu edición
 
+[Visitar Rencash](https://rencash.ren-tech.co/) · [Comparar ediciones](https://rencash.ren-tech.co/comparar/) · [Guías](https://rencash.ren-tech.co/docs/) · [Blog](https://rencash.ren-tech.co/blog/)
+
 **Rencash Libre** y **Rencash Local** son **gratuitas para uso propio** del comercio y tienen su **código disponible** para leer, estudiar y auditar en [GitHub (`Nick0oo/rencash`)](https://github.com/Nick0oo/rencash) bajo la [Elastic License 2.0](LICENSE). Puedes usar, modificar y redistribuir el software respetando sus condiciones.
 
 **Rencash Pro** es **exclusivamente de pago y administrado por Rencash**. Apunta directamente al servicio oficial (`https://rencash.nico-salas2205.workers.dev`), **sin configurar servidor**, y requiere **activación comercial manual por Rencash** mediante contratación por [WhatsApp](https://wa.me/573138467773). Para crear cuenta en Pro se usa el código de activación (invitación) entregado por el equipo Rencash, junto con correo y teléfono. Los proveedores externos (como Factus Pay) pueden cobrar por sus propios servicios.
@@ -28,11 +30,13 @@
 | Edición | Modelo y acceso | Cómo funciona | Dónde se guarda el historial | Descarga oficial 1.3.0 |
 | --- | --- | --- | --- | --- |
 | [**Libre**](docs/ediciones.md#probar-libre) | Gratis para uso propio · Código disponible | Android lee avisos de aplicaciones autorizadas y anuncia los abonos. Muestra tu propio QR Bre-B. Un aviso no certifica el pago. | En el teléfono, con exportación JSON. | [Rencash-Libre.apk](https://rencash-android.pages.dev/Rencash-Libre.apk) (Android 8+) |
-| [**Local**](docs/ediciones.md#probar-local) | Gratis para uso propio · Código disponible | El teléfono crea y consulta cobros directamente en Factus Pay Sandbox. No necesitas servidor de Rencash. | En SQLite en el teléfono, con copias cifradas que puedes exportar y restaurar. | [Rencash-Local.apk](https://rencash-android.pages.dev/Rencash-Local.apk) (Android 7+) |
+| [**Local**](docs/ediciones.md#probar-local) | Gratis para uso propio · Código disponible | El teléfono crea y consulta cobros directamente en Factus Pay. No necesitas servidor de Rencash. | En SQLite en el teléfono, con copias cifradas que puedes exportar y restaurar. | [Rencash-Local.apk](https://rencash-android.pages.dev/Rencash-Local.apk) (Android 7+) |
 | [**Pro**](docs/ediciones.md#probar-pro) | Exclusivamente de pago · Administrado por Rencash · [Contratar](https://wa.me/573138467773) | Varios dispositivos conectados directo a `https://rencash.nico-salas2205.workers.dev`, webhook de Factus y [cierre diario opcional por WhatsApp](docs/whatsapp.md). Cuenta por invitación, sin configurar servidor. | En el servicio administrado de Rencash. | [Rencash.apk](https://rencash-android.pages.dev/Rencash.apk) (Android 7+) |
 
 > [!NOTE]
-> **Estado actual de la publicación 1.3.0:** las integraciones de pago con **Factus Pay operan en Sandbox** (pruebas sin dinero real) y las **plantillas de WhatsApp de Rencash Pro están en revisión**. Las tres APK oficiales de 1.3.0 comparten el mismo firmante oficial y sus sumas se verifican en [SHA256SUMS.txt](https://rencash-android.pages.dev/SHA256SUMS.txt).
+> **¿Cómo distinguir un pago real de una prueba?** Factus Pay procesa pagos reales en producción. La APK de Local 1.3.0 y el servicio Pro verificado para esta entrega apuntan al [entorno de pruebas](docs/ediciones.md#pagos-reales-y-pruebas). Antes de entregar el pedido, comprueba el importe y la referencia en la cuenta que recibe el dinero.
+>
+> Las [plantillas de WhatsApp de Pro](docs/whatsapp.md) están en revisión. Las tres APK se verifican con la misma firma y sus [sumas SHA-256](https://rencash-android.pages.dev/SHA256SUMS.txt).
 
 Todas las ediciones piden una cuenta y autorización para registrar el correo con Ren tech. Consulta [las diferencias, descargas y guías de cada edición](docs/ediciones.md#conseguir-la-aplicación).
 
@@ -102,7 +106,7 @@ Abre la misma dirección en el computador. Si tienes el QR en pantalla, usa la c
 Para crear una instalación comunitaria propia, elige **Cloudflare** o **Render**. Cada servidor mantiene cuentas, claves y cobros independientes. Puedes añadir **Amplify** si quieres alojar la web por separado.
 
 > [!TIP]
-> Si es tu primera vez con Factus Pay, empieza en **Sandbox**. La aplicación viene configurada para ese entorno. Usa el [simulador de pagos](https://pay-api-sandbox.factus.com.co/simulator) para conocer el recorrido sin mover dinero. Si administras una instalación comunitaria propia, habla con [Factus Pay](https://pay-developers.factus.com.co/) para habilitar producción y adapta la integración antes de recibir dinero real.
+> Para practicar, usa el [simulador de Factus Pay](https://pay-api-sandbox.factus.com.co/simulator) con credenciales de prueba. Si administras tu propio servidor, revisa [cómo distinguir los dos entornos](docs/ediciones.md#pagos-reales-y-pruebas) antes de conectar una cuenta de producción.
 
 Al crear una cuenta en la app oficial autorizas el registro de tu correo en Ren tech, también en instalaciones comunitarias propias. La base de registro se mantiene separada de los cobros. Consulta [qué se guarda y cómo retirar la autorización](PRIVACY.md).
 
@@ -158,8 +162,8 @@ El proveedor de pagos envía el aviso (webhook) a una dirección HTTPS pública.
 1. **Abre tu comercio.**
    - En **Pro oficial**: tras la activación comercial manual con Rencash ([WhatsApp](https://wa.me/573138467773)), abre la app (sin configurar servidor), ingresa el código de activación (invitación), el nombre del negocio, correo, teléfono y contraseña, confirma la autorización del correo y crea la cuenta.
    - En **Local** (o en un servidor comunitario propio): ingresa el nombre del negocio, correo y contraseña, lee el aviso, confirma la autorización del correo y crea la cuenta. Puedes conectar Factus después.
-2. **Conecta Factus Pay (Sandbox).** En Configuración, arriba a la derecha, guarda y comprueba tus credenciales de pruebas de Factus Pay Sandbox. Son independientes de tu cuenta de Rencash.
-3. **Activa los avisos (Pro / servidor comunitario).** Genera la URL y la clave en **Configurar webhook**. La clave aparece una sola vez. Guarda ambos valores en el [panel de Factus Pay](https://pay-api-sandbox.factus.com.co/login). Cada compañía admite una URL. Revisa la anterior antes de reemplazarla. En **Local**, el webhook es opcional.
+2. **Conecta Factus Pay para la prueba.** En Configuración, guarda y comprueba las credenciales del entorno de pruebas. Son independientes de tu cuenta de Rencash.
+3. **Activa los avisos (Pro / servidor comunitario).** Genera la URL y la clave en **Configurar webhook**. La clave aparece una sola vez. Guarda ambos valores en el [panel de pruebas de Factus Pay](https://pay-api-sandbox.factus.com.co/login). Cada compañía admite una URL. Revisa la anterior antes de reemplazarla. En **Local**, toca **Verificar pago** para consultar la operación directamente. El teléfono no recibe webhooks.
 4. **Genera el QR.** Toca **Cobrar**, escribe `34500`, añade la nota `Mesa 4` y revisa el total. Puedes cobrar entre $10.000 y $12.100.000 COP. El QR dura hasta 20 minutos.
 5. **Simula el pago.** Abre el [simulador de Factus](https://pay-api-sandbox.factus.com.co/simulator) en otro dispositivo, escanea el QR y elige el resultado exitoso. Busca `Mesa 4` en **Historial** y comprueba que aparece como pagado.
 
@@ -168,7 +172,7 @@ El proveedor de pagos envía el aviso (webhook) a una dirección HTTPS pública.
 | Qué ves | Qué comprobar |
 | --- | --- |
 | Conexión activa y webhook sin verificar | Factus solo [avisa de pagos exitosos](https://pay-developers.factus.com.co/webhooks/). Rencash contrasta la referencia, el monto y el estado con el proveedor antes de verificarlo. Guardar la URL por sí solo no genera un aviso. |
-| El banco muestra otra llave o la rechaza | Usa el [simulador de Factus Sandbox](https://pay-developers.factus.com.co/sandbox/simulator/). Evita intentar una transferencia real. |
+| El banco muestra otra llave o la rechaza | Detén la operación y comprueba el destinatario. Para este ejercicio usa el [simulador de Factus Pay](https://pay-developers.factus.com.co/sandbox/simulator/). |
 | Se cortó la conexión al crear el QR | Reintenta el mismo cobro para conservar la referencia. Revisa el historial antes de crear otro. |
 | Cambiaste de servidor comunitario y el historial está vacío | Vuelve a la dirección original. Las instalaciones independientes no comparten datos. |
 

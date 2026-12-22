@@ -3,7 +3,7 @@
 [Rencash Pro](ediciones.md#probar-pro) —servicio **exclusivamente de pago y administrado por Rencash** en `https://rencash.nico-salas2205.workers.dev`, con activación comercial manual por [WhatsApp](https://wa.me/573138467773)— ofrece al dueño un mensaje a las **8 de la mañana en Colombia** con la cantidad de cobros confirmados y el total de ayer. Cuenta los cobros por fecha de creación en Colombia y consulta su estado al preparar el reporte. Incluye los días sin ventas. Las notas, referencias y datos de compradores quedan fuera del mensaje.
 
 > [!NOTE]
-> **Estado actual:** las **plantillas de WhatsApp de Rencash Pro están en revisión** (pendientes de aprobación antes de habilitar los envíos automáticos) y los cobros operan actualmente en **Factus Pay Sandbox** (pruebas sin dinero real).
+> Las plantillas de WhatsApp de Rencash Pro están en revisión. Para interpretar un resumen, comprueba [qué entorno de Factus Pay usa el servicio](ediciones.md#pagos-reales-y-pruebas).
 
 Pro usa un solo emisor de WhatsApp por instalación. Cada comercio elige un celular de destino y verifica que lo controla. El contacto público comercial y de soporte (`https://wa.me/573138467773`) se usa por separado. **Libre** y **Local** son gratuitas para uso propio y funcionan sin Kapso.
 
@@ -20,7 +20,7 @@ En **Rencash Pro oficial**, Rencash administra el servidor y la configuración d
 
 El Worker usa el programador de Cloudflare a las 13:00 UTC. El proceso de PostgreSQL comprueba la hora cada 30 segundos durante la franja de las 8 de la mañana en Colombia. Ambos usan el servicio de `services/daily-report` y reservan cada envío antes de contactar a Kapso. Si el servidor está apagado durante toda la franja, ese cierre puede quedar sin enviar.
 
-Para activar la integración usa un número conectado y dos plantillas aprobadas. Revisa la [política de WhatsApp](https://business.whatsapp.com/policy) y la [guía de Kapso](https://docs.kapso.ai/docs/introduction). Usa un proyecto de prueba para ensayar la integración. Los cobros de Factus Sandbox son simulados y deben quedar identificados como pruebas en el texto de la plantilla.
+Para activar la integración usa un número conectado y dos plantillas aprobadas. Revisa la [política de WhatsApp](https://business.whatsapp.com/policy) y la [guía de Kapso](https://docs.kapso.ai/docs/introduction). Usa un proyecto de prueba para ensayar la integración. Identifica los ejercicios de prueba en la plantilla. Reserva el resumen de ventas reales para los recaudos confirmados en producción.
 
 Configura estos valores mediante variables de entorno o secretos del servidor. La APK nunca debe incluir la clave de Kapso. Si algún valor falta o tiene un formato inválido, la app permite guardar preferencias y mantiene suspendidos los códigos de verificación y los envíos diarios.
 

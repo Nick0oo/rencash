@@ -32,7 +32,7 @@ La instalación en Cloudflare es independiente del piloto local y de Render. No 
 
 ## Conexión y avisos de pago
 
-En **Configuración → Factus Pay**, guarda y comprueba el correo y la contraseña de Factus. En **Configurar webhook**, genera la URL y la clave. Copia ambos valores antes de salir y guárdalos en **Webhook** del [panel de Factus Pay](https://pay-api-sandbox.factus.com.co/login). Cada compañía tiene una sola URL. Cambiar la clave invalida la anterior. [Documentación del proveedor](https://pay-developers.factus.com.co/webhooks/)
+En **Configuración → Factus Pay**, guarda y comprueba el correo y la contraseña de Factus. En **Configurar webhook**, genera la URL y la clave. Copia ambos valores antes de salir y guárdalos en **Webhook** del [panel de pruebas de Factus Pay](https://pay-api-sandbox.factus.com.co/login). Cada compañía tiene una sola URL. Cambiar la clave invalida la anterior. [Documentación del proveedor](https://pay-developers.factus.com.co/webhooks/)
 
 La app recibe los avisos en una ruta única por comercio. Guarda el aviso antes de responder y verifica referencia, monto y estado con Factus antes de marcar el pago. El Webhook aparece verificado después de una confirmación válida. El proveedor de esta versión es el entorno de pruebas. No registres una cuenta de producción.
 

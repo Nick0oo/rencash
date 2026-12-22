@@ -8,7 +8,7 @@ Necesitas una cuenta de Render y acceso al repositorio en GitHub. Autoriza el ac
 
 1. Abre el enlace, revisa los recursos y confirma la creación del Blueprint. La configuración crea un servicio web y una base de datos administrada. Render asigna el dominio HTTPS y genera las claves.
 2. Cuando el servicio aparezca como **Live**, abre su URL. Desde la pantalla de ingreso puedes crear el primer comercio. En la app instalada, pega esa misma URL cuando te pida el servidor.
-3. Desde **Configuración**, conecta tus credenciales de Factus Sandbox para probar los cobros. Cada instalación almacena sus propias cuentas, credenciales y cobros.
+3. Desde **Configuración**, conecta tus credenciales de prueba de Factus Pay para probar los cobros. Cada instalación almacena sus propias cuentas, credenciales y cobros.
 
 ## Resumen de WhatsApp
 
@@ -22,4 +22,4 @@ Para actualizar, usa **Manual Deploy** en el servicio web. Antes de iniciar la n
 
 Render usa el acceso interno a PostgreSQL. El paso previo al despliegue usa la cuenta propietaria para preparar el esquema. El servidor de Rencash usa un usuario de base de datos con permisos restringidos.
 
-La URL pública permite que cualquier visitante registre su propio comercio. Cada comercio accede a sus datos con su cuenta. Esta versión trabaja con Factus Sandbox.
+La URL pública permite que cualquier visitante registre su propio comercio. Cada comercio accede a sus datos con su cuenta. Antes de cobrar, revisa la [conexión de Factus Pay](ediciones.md#pagos-reales-y-pruebas) de tu instalación.
